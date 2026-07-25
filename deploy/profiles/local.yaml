@@ -1,0 +1,3 @@
+mode: local
+network: local-only
+cloud: disabled

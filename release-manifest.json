@@ -1,0 +1,8 @@
+{
+  "version": "v0.2-production-hardening",
+  "validation": "local-only",
+  "authority": "policy-engine",
+  "dashboard": "read-only",
+  "provider_policy": "provider-neutral",
+  "cloud": "disabled"
+}
