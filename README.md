@@ -1,4 +1,5 @@
 # Sovereignty-Risk-Engine-Runtime-Assurance
+Sovereignty-Risk-Engine-Runtime-Assurance
 @claude @codex @copilot @grok @DuckAI
 This is the main dedicated branch. All changes by Claude Grok/Ara GPT/Codex Copilot must be made in their dedicated branch. Do not push directly to main. Create a Pull Request for review.
 README Guide
