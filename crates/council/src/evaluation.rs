@@ -1,12 +1,6 @@
 use crate::{Conflict, CouncilResult, CouncilStatus, Participant};
 
-pub fn evaluate(
-    participants: Vec<Participant>,
-    status: CouncilStatus,
-    confidence: f32,
-    conflicts: Vec<Conflict>,
-    evidence_refs: Vec<crate::EvidenceId>,
-) -> CouncilResult {
+pub fn evaluate(participants: Vec<Participant>, status: CouncilStatus, confidence: f32, conflicts: Vec<Conflict>, evidence_refs: Vec<crate::EvidenceId>) -> CouncilResult {
     CouncilResult {
         participants: participants.into_iter().map(|item| item.id).collect(),
         status,

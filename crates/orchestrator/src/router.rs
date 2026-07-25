@@ -1,11 +1,7 @@
 use policy_engine::AuthorizationDecision;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Route {
-    Dispatch,
-    Reject,
-    Escalate,
-}
+pub enum Route { Dispatch, Reject, Escalate }
 
 pub struct LocalOrchestrator;
 

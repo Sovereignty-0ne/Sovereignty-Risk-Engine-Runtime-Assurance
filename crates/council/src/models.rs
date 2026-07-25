@@ -4,13 +4,7 @@ use principal::PrincipalId;
 pub struct EvidenceId(pub String);
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum CouncilStatus {
-    Agreement,
-    QualifiedAgreement,
-    Disagreement,
-    InsufficientEvidence,
-    EscalationRequired,
-}
+pub enum CouncilStatus { Agreement, QualifiedAgreement, Disagreement, InsufficientEvidence, EscalationRequired }
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct CouncilResult {
@@ -23,7 +17,6 @@ pub struct CouncilResult {
 
 impl CouncilResult {
     pub fn requires_policy_review(&self) -> bool {
-        !matches!(self.status, CouncilStatus::Agreement)
-            || !self.conflicts.is_empty()
+        !matches!(self.status, CouncilStatus::Agreement) || !self.conflicts.is_empty()
     }
 }

@@ -1,0 +1,3 @@
+mode: high-assurance
+network: air-gapped
+cloud: disabled

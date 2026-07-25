@@ -1,2 +1,1 @@
-// Intentionally limited to evidence serialization boundaries.
-// Authorization and policy mutation do not belong in the council crate.
+// Council output is evidence only. Authorization and policy mutation are deliberately absent.
