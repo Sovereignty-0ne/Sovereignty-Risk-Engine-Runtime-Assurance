@@ -1,0 +1,41 @@
+{
+  "defaults": ["dashboard", "ledger", "attestation_ext"],
+  "modules": {
+    "core": {
+      "dirs": [
+        "control-plane",
+        "evidence-plane",
+        "scar-ledger",
+        "attestation",
+        "backend/rust",
+        "backend/python",
+        "frontend",
+        "schemas",
+        "tests",
+        "docs"
+      ],
+      "files": {
+        "README.md": "# Sovereignty-Risk-Engine-Runtime-Assurance\n",
+        ".gitignore": "__pycache__/\ntarget/\n.env\n*.log\n"
+      }
+    },
+    "dashboard": {
+      "dirs": ["frontend/dashboard", "frontend/assets"],
+      "files": {
+        "frontend/dashboard/README.md": "# Dashboard Module\n"
+      }
+    },
+    "ledger": {
+      "dirs": ["scar-ledger/events", "scar-ledger/manifests"],
+      "files": {
+        "scar-ledger/README.md": "# SCAR Ledger Module\n"
+      }
+    },
+    "attestation_ext": {
+      "dirs": ["attestation/extensions"],
+      "files": {
+        "attestation/extensions/README.md": "# Attestation Extensions Module\n"
+      }
+    }
+  }
+}
