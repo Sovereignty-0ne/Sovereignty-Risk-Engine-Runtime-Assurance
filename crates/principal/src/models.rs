@@ -1,5 +1,17 @@
 use crate::{Capability, NetworkBoundary};
 
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+pub struct PrincipalId(pub String);
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct IdentityId(pub String);
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Role(pub String);
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct RuntimeVersion(pub String);
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum PrincipalType {
     Human,
@@ -10,19 +22,18 @@ pub enum PrincipalType {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Principal {
-    pub id: String,
+    pub id: PrincipalId,
     pub principal_type: PrincipalType,
-    pub role: String,
-    pub runtime_version: String,
+    pub role: Role,
+    pub runtime_version: RuntimeVersion,
     pub capabilities: Vec<Capability>,
     pub network_boundary: NetworkBoundary,
-    pub governance_owner: String,
-    pub policy_authority: String,
+    pub governance_owner: IdentityId,
     pub audit_enabled: bool,
 }
 
 impl Principal {
-    pub fn has_capability(&self, capability: Capability) -> bool {
-        self.capabilities.contains(&capability)
+    pub fn has_capability(&self, capability: &Capability) -> bool {
+        self.capabilities.iter().any(|item| item.allows(capability))
     }
 }
