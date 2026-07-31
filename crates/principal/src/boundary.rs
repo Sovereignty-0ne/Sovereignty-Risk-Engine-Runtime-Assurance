@@ -7,7 +7,7 @@ pub enum NetworkBoundary {
 }
 
 impl NetworkBoundary {
-    pub const fn permits_network_access(self) -> bool {
+    pub const fn permits_external_network(self) -> bool {
         matches!(self, Self::AuthorizedExternal)
     }
 }

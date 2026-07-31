@@ -13,12 +13,7 @@ pub struct Role(pub String);
 pub struct RuntimeVersion(pub String);
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum PrincipalType {
-    Human,
-    AiModel,
-    Service,
-    Device,
-}
+pub enum PrincipalType { Human, AiModel, Service, Device }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Principal {
@@ -33,7 +28,7 @@ pub struct Principal {
 }
 
 impl Principal {
-    pub fn has_capability(&self, capability: &Capability) -> bool {
-        self.capabilities.iter().any(|item| item.allows(capability))
+    pub fn has_capability(&self, requested: &Capability, now: std::time::SystemTime) -> bool {
+        self.capabilities.iter().any(|granted| granted.allows(requested, now))
     }
 }
