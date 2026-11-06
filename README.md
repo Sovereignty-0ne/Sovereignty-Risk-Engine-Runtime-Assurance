@@ -11,3 +11,69 @@ README Guide
 	•	Policy and contribution requirements
 	
 This repository is offline-first and provider-neutral in implementation. Dashboard configuration, documentation, and test fixtures must not hard-code vendor model lists or promotional provider catalogs.
+
+# Governance Contract v1.1.1
+
+This package provides canonical SCAR hashing, payload-bound idempotency, safe SQLite migration, and append-only SQLite SCAR storage.
+
+## Idempotency API
+
+```python
+begin(request_id, idempotency_key, payload_digest)
+complete(request_id, idempotency_key, execution_id, payload_digest)
+get(request_id, idempotency_key, payload_digest)
+clear(request_id, idempotency_key)
+```
+
+Same key and digest replays the stored result. A different digest raises `IdempotencyConflictError`. Legacy records remain unbound until explicitly bound.
+
+## Validation
+
+```bash
+python -m pip install -r requirements.txt
+pytest -q
+```
+
+# Council Evaluation Layer
+
+The council crate produces attributed evaluation evidence only. It cannot authorize operations, mutate policy, write the ledger, or grant capabilities.
+
+Council status is evidence metadata:
+
+- Agreement
+- QualifiedAgreement
+- Disagreement
+- InsufficientEvidence
+- EscalationRequired
+
+Policy remains the only authorization boundary. Confidence is clamped metadata, not permission. Conflicts and evidence references are preserved for independent verification.
+
+All implementation is local/offline and provider-neutral.
+
+#  Principal Authority Boundary
+
+This workspace establishes the first mechanically enforced authority boundary for the Sovereignty AI Gate.
+
+## Planes
+
+- `principal`: identity, capabilities, and network boundary only.
+- `policy-engine`: the only crate that evaluates authorization.
+- `orchestrator`: routes an existing policy decision and cannot authorize.
+
+The implementation is local/offline and has no cloud, telemetry, remote model, or hosted-service dependency.
+
+## Invariants
+
+- Principals cannot grant capabilities.
+- The principal crate contains no authorization API.
+- The policy engine fails closed when auditing is disabled.
+- Output generation requires human approval in this baseline.
+- The orchestrator maps decisions to routes; it does not create decisions.
+
+Run the local checks with:
+
+```text
+cargo test --workspace
+```
+
+
