@@ -1,0 +1,39 @@
+name: Runtime Assurance Rust CI
+
+on:
+  push:
+    branches: ["main", "gpt/**", "agent/**", "integration/**"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: runtime-assurance-rust-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rust-workspace:
+    name: Format, lint, and test Rust workspace
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+
+      - name: Install stable Rust toolchain components
+        run: |
+          rustup toolchain install stable --profile minimal --component rustfmt --component clippy
+          rustup default stable
+          rustc --version
+          cargo --version
+
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+
+      - name: Run Clippy across all workspace targets
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Run all workspace tests
+        run: cargo test --workspace --all-targets -- --nocapture
